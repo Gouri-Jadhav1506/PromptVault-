@@ -1,0 +1,96 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Category {
+  id          String   @id
+  name        String
+  slug        String   @unique
+  description String?
+  icon        String?
+  prompts     Prompt[]
+}
+
+model AIModel {
+  id          String   @id
+  name        String
+  vendor      String
+  badgeColor  String
+  textColor   String
+  borderColor String
+  prompts     Prompt[]
+}
+
+model Prompt {
+  id          String    @id
+  title       String
+  slug        String    @unique
+  description String
+  content     String
+  modelId     String
+  categoryId  String
+  author      String
+  rating      Float     @default(5.0)
+  votesCount  Int       @default(0)
+  savesCount  Int       @default(0)
+  viewsCount  Int       @default(0)
+  tags        String
+  createdAt   DateTime  @default(now())
+  isFeatured  Boolean   @default(false)
+  isTrending  Boolean   @default(false)
+
+  model       AIModel   @relation(fields: [modelId], references: [id])
+  category    Category  @relation(fields: [categoryId], references: [id])
+  comments    Comment[]
+}
+
+model Article {
+  id        String   @id
+  title     String
+  slug      String   @unique
+  excerpt   String
+  content   String
+  author    String
+  date      String
+  category  String
+  readTime  String
+  createdAt DateTime @default(now())
+}
+
+model Collection {
+  id          String   @id
+  title       String
+  description String
+  promptIds   String
+  isPublic    Boolean  @default(true)
+  author      String?
+  createdAt   DateTime @default(now())
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  promptId  String
+  author    String
+  text      String
+  createdAt DateTime @default(now())
+
+  prompt    Prompt   @relation(fields: [promptId], references: [id], onDelete: Cascade)
+}
+
+model Submission {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  content     String
+  model       String
+  category    String
+  tags        String
+  author      String
+  status      String   @default("pending")
+  createdAt   DateTime @default(now())
+}

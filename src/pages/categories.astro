@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CategoryCard from '../components/categories/CategoryCard.astro';
+import { CATEGORIES } from '../lib/data/promptsData';
+---
+
+<Layout title="Categories | Promptseen AI Prompt Library">
+  <div class="container py-10 space-y-8">
+    <div class="space-y-2">
+      <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-[var(--text-main)]">
+        Prompt <span class="gradient-text">Categories</span>
+      </h1>
+      <p class="text-sm text-[var(--text-muted)] max-w-xl">
+        Browse curated AI prompts across engineering, copywriting, art direction, marketing, and productivity.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {CATEGORIES.map(cat => (
+        <CategoryCard category={cat} />
+      ))}
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PromptCard from '../components/prompts/PromptCard';
+import { INITIAL_PROMPTS } from '../lib/data/promptsData';
+import { Sparkles } from 'lucide-react';
+
+const newPrompts = INITIAL_PROMPTS.slice().reverse();
+---
+
+<Layout title="New AI Prompts | Promptseen">
+  <div class="container py-10 space-y-8">
+    <div class="flex items-center gap-3">
+      <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+        <Sparkles className="h-6 w-6" />
+      </div>
+      <div>
+        <h1 class="font-heading text-3xl font-extrabold text-[var(--text-main)]">
+          New <span class="gradient-text">Prompt Arrivals</span>
+        </h1>
+        <p class="text-sm text-[var(--text-muted)]">
+          Recently engineered and published AI prompts across all categories.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {newPrompts.map(prompt => (
+        <PromptCard prompt={prompt} client:load />
+      ))}
+    </div>
+  </div>
+</Layout>

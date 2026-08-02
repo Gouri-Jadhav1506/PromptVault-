@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PromptGrid from '../components/prompts/PromptGrid';
+
+const searchParams = Astro.url.searchParams;
+const initialQuery = searchParams.get('q') || '';
+const initialCategory = searchParams.get('category') || 'all';
+const initialModel = searchParams.get('model') || 'all';
+---
+
+<Layout title="Explore AI Prompts | Promptseen Directory">
+  <div class="container py-10 space-y-8">
+    <div class="space-y-2">
+      <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-[var(--text-main)]">
+        Explore <span class="gradient-text">AI Prompts</span>
+      </h1>
+      <p class="text-sm text-[var(--text-muted)] max-w-2xl">
+        Filter through engineered prompts for ChatGPT, Claude 3.5, Midjourney, Flux.1, and Stable Diffusion.
+      </p>
+    </div>
+
+    <PromptGrid
+      client:load
+      initialCategory={initialCategory}
+      initialModel={initialModel}
+      initialQuery={initialQuery}
+    />
+  </div>
+</Layout>

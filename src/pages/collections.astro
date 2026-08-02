@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DashboardOverview from '../components/dashboard/DashboardOverview';
+import { FolderPlus } from 'lucide-react';
+---
+
+<Layout title="My Collections | Promptseen">
+  <div class="container py-10 space-y-8">
+    <div class="flex items-center gap-3 border-b border-[var(--border-main)] pb-6">
+      <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
+        <FolderPlus className="h-6 w-6" />
+      </div>
+      <div>
+        <h1 class="font-heading text-3xl font-extrabold text-[var(--text-main)]">
+          My <span class="gradient-text">Prompt Collections</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--text-muted)]">
+          Custom organized toolkits and workflow folders.
+        </p>
+      </div>
+    </div>
+
+    <DashboardOverview client:load />
+  </div>
+</Layout>

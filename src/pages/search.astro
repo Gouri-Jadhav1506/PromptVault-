@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PromptGrid from '../components/prompts/PromptGrid';
+
+const searchParams = Astro.url.searchParams;
+const query = searchParams.get('q') || '';
+---
+
+<Layout title={`Search Results for "${query}" | Promptseen`}>
+  <div class="container py-10 space-y-8">
+    <div class="space-y-2">
+      <h1 class="font-heading text-3xl font-extrabold text-[var(--text-main)]">
+        Search Results for <span class="gradient-text">"{query || 'All Prompts'}"</span>
+      </h1>
+      <p class="text-sm text-[var(--text-muted)]">
+        Live search across prompt titles, template texts, models, and community tags.
+      </p>
+    </div>
+
+    <PromptGrid client:load initialQuery={query} />
+  </div>
+</Layout>

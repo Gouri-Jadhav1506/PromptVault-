@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AdminDashboardView from '../components/admin/AdminDashboardView';
+import { ShieldCheck } from 'lucide-react';
+---
+
+<Layout title="Admin Control Center | Promptseen">
+  <div class="container py-10 space-y-8">
+    <div class="flex items-center gap-3 border-b border-[var(--border-main)] pb-6">
+      <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+        <ShieldCheck className="h-6 w-6" />
+      </div>
+      <div>
+        <h1 class="font-heading text-2xl sm:text-3xl font-extrabold text-[var(--text-main)]">
+          Admin <span class="gradient-text">Control Center</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--text-muted)]">
+          Moderation queue for community prompt submissions, user roles, and platform metrics.
+        </p>
+      </div>
+    </div>
+
+    <AdminDashboardView client:load />
+  </div>
+</Layout>

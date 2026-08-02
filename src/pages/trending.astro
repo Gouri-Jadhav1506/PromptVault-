@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PromptCard from '../components/prompts/PromptCard';
+import { db } from '../lib/db.ts';
+import { Zap } from 'lucide-react';
+
+const allPrompts = db.getAllPrompts();
+const trendingPrompts = allPrompts.filter(p => p.isTrending || p.copiesCount > 2000 || p.isNew);
+---
+
+<Layout title="Trending AI Prompts | Promptseen">
+  <div class="container py-10 space-y-8">
+    <div class="flex items-center gap-3">
+      <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+        <Zap className="h-6 w-6" />
+      </div>
+      <div>
+        <h1 class="font-heading text-3xl font-extrabold text-[var(--text-main)]">
+          Trending <span class="gradient-text">Prompts Leaderboard</span>
+        </h1>
+        <p class="text-sm text-[var(--text-muted)]">
+          The most copied, saved, and highest rated AI prompts of the week.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {trendingPrompts.map(prompt => (
+        <PromptCard prompt={prompt} client:load />
+      ))}
+    </div>
+  </div>
+</Layout>

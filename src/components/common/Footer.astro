@@ -1,0 +1,65 @@
+---
+import { Vault } from 'lucide-react';
+---
+
+<footer class="mt-auto border-t border-[var(--border-main)] bg-[var(--bg-main)]/60 pt-12 pb-8">
+  <div class="container space-y-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      {/* Brand Column */}
+      <div class="space-y-4 md:col-span-1">
+        <a href="/" class="flex items-center gap-2 text-decoration-none">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 text-white font-bold">
+            <Vault className="h-4 w-4" />
+          </div>
+          <span class="font-heading text-lg font-bold text-[var(--text-main)]">
+            Prompt<span class="text-emerald-400">Vault</span>
+          </span>
+        </a>
+        <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+          The ultimate AI prompt vault for ChatGPT, Gemini, Midjourney v6, Flux.1, and Claude 3.5. Copy, customize, and share production-ready prompts.
+        </p>
+      </div>
+
+      {/* Quick Links */}
+      <div class="space-y-3">
+        <h4 class="font-heading text-sm font-bold text-[var(--text-main)]">Explore</h4>
+        <ul class="space-y-2 text-xs text-[var(--text-muted)] list-none pl-0">
+          <li><a href="/explore" class="hover:text-emerald-400 transition-colors">Prompt Directory</a></li>
+          <li><a href="/category/viral-images" class="hover:text-emerald-400 transition-colors">🔥 Viral Photo Prompts</a></li>
+          <li><a href="/category/unique-prompts" class="hover:text-emerald-400 transition-colors">✨ Unique Prompts</a></li>
+          <li><a href="/category/ai-reviews" class="hover:text-emerald-400 transition-colors">🤖 AI Reviews</a></li>
+          <li><a href="/trending" class="hover:text-emerald-400 transition-colors">Trending Prompts</a></li>
+        </ul>
+      </div>
+
+      {/* Platform & Pricing */}
+      <div class="space-y-3">
+        <h4 class="font-heading text-sm font-bold text-[var(--text-main)]">Platform</h4>
+        <ul class="space-y-2 text-xs text-[var(--text-muted)] list-none pl-0">
+          <li><a href="/models" class="hover:text-emerald-400 transition-colors">AI Models Directory</a></li>
+          <li><a href="/pricing" class="hover:text-emerald-400 transition-colors">Pricing & Plans</a></li>
+          <li><a href="/submit" class="hover:text-emerald-400 transition-colors">Submit a Prompt</a></li>
+          <li><a href="/dashboard" class="hover:text-emerald-400 transition-colors">Creator Dashboard</a></li>
+        </ul>
+      </div>
+
+      {/* Company & Legal */}
+      <div class="space-y-3">
+        <h4 class="font-heading text-sm font-bold text-[var(--text-main)]">Company & Legal</h4>
+        <ul class="space-y-2 text-xs text-[var(--text-muted)] list-none pl-0">
+          <li><a href="/about" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+          <li><a href="/contact" class="hover:text-emerald-400 transition-colors">Contact Support</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-emerald-400 transition-colors">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[var(--border-subtle)] text-xs text-[var(--text-muted)]">
+      <p>© 2026 PromptVault AI Inc. All rights reserved.</p>
+      <div class="flex items-center gap-1">
+        <span>Built with Astro 5 & Fresh Colors</span>
+      </div>
+    </div>
+  </div>
+</footer>

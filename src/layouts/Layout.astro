@@ -1,0 +1,65 @@
+---
+import Navbar from '../components/common/Navbar';
+import Footer from '../components/common/Footer.astro';
+import '../styles/global.css';
+import { generateJsonLd } from '../lib/seo';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  jsonLd?: string;
+}
+
+const {
+  title = "PromptVault | Fresh AI Prompt Library & Engineering Platform",
+  description = "Discover, customize, copy, and organize top-performing ChatGPT, Gemini, Midjourney, Flux.1, and Claude 3.5 prompts.",
+  image = "/og-banner.png",
+  jsonLd: customJsonLd
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://promptvault.ai');
+const jsonLdData = customJsonLd || JSON.stringify(generateJsonLd());
+---
+
+<!DOCTYPE html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    {/* Primary Meta Tags */}
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL.href} />
+
+    {/* Open Graph / Facebook */}
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, canonicalURL).href} />
+
+    {/* Twitter */}
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL.href} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={new URL(image, canonicalURL).href} />
+
+    {/* JSON-LD Structured Data */}
+    <script type="application/ld+json" is:inline set:html={jsonLdData} />
+  </head>
+  <body class="min-h-screen flex flex-col font-sans antialiased text-[var(--text-main)] bg-[var(--bg-main)]">
+    <Navbar client:load />
+    
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

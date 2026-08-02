@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CategoryCard from '../components/categories/CategoryCard.astro';
+import AIModelCard from '../components/models/AIModelCard.astro';
+import PromptCard from '../components/prompts/PromptCard';
+import { db } from '../lib/db.ts';
+import { Sparkles, ArrowRight, Search } from 'lucide-react';
+
+const CATEGORIES = db.getAllCategories();
+const AI_MODELS = db.getAllModels();
+const allPrompts = db.getAllPrompts();
+const featuredPrompts = allPrompts.filter(p => p.isFeatured).slice(0, 3);
+---
+
+<Layout title="PromptVault | Fresh AI Prompt Library & Engineering SaaS">
+  {/* Hero Section */}
+  <section class="relative pt-16 pb-20 overflow-hidden">
+    <div class="container relative z-10 text-center max-w-4xl mx-auto space-y-8">
+      {/* Pill Badge */}
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 backdrop-blur-md">
+        <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-xs font-semibold text-emerald-400">PromptVault Fresh AI Engine • 1,000+ Verified Prompts</span>
+      </div>
+
+      {/* Main Hero Headline */}
+      <h1 class="font-heading text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
+        The Central Vault for <br />
+        <span class="gradient-text">Engineered AI Prompts</span>
+      </h1>
+
+      <p class="text-base sm:text-xl text-[var(--text-muted)] max-w-2xl mx-auto leading-relaxed">
+        Discover, customize, and deploy production-grade prompts for ChatGPT, Gemini 1.5, Midjourney v6, and Flux.1.
+      </p>
+
+      {/* Large Hero Search Bar */}
+      <form action="/explore" method="GET" class="max-w-2xl mx-auto relative flex items-center">
+        <Search className="absolute left-4 h-5 w-5 text-[var(--text-muted)]" />
+        <input 
+          type="text" 
+          name="q" 
+          placeholder="Search prompts (e.g. 3D Avatar, Romantic Couple, Code Review)..."
+          class="input-field pl-12 pr-32 py-4 text-base rounded-full shadow-2xl bg-[var(--bg-card)] border-[var(--border-accent)] focus:ring-4 focus:ring-emerald-500/20"
+        />
+        <button type="submit" class="absolute right-2 btn btn-primary btn-sm !py-2.5 !px-5 rounded-full">
+          <span>Search</span>
+          <ArrowRight className="h-4 w-4" />
+        </button>
+      </form>
+
+      {/* Stats Counter Bar */}
+      <div class="glass-panel grid grid-cols-2 md:grid-cols-4 gap-6 p-6 max-w-3xl mx-auto border-emerald-500/30">
+        <div class="space-y-1">
+          <p class="font-heading text-2xl font-bold gradient-text">1,200+</p>
+          <p class="text-xs text-[var(--text-muted)] font-medium">Curated Prompts</p>
+        </div>
+        <div class="space-y-1">
+          <p class="font-heading text-2xl font-bold gradient-text">8 AI Models</p>
+          <p class="text-xs text-[var(--text-muted)] font-medium">ChatGPT & Gemini</p>
+        </div>
+        <div class="space-y-1">
+          <p class="font-heading text-2xl font-bold gradient-text">99.2%</p>
+          <p class="text-xs text-[var(--text-muted)] font-medium">Copy Success Rate</p>
+        </div>
+        <div class="space-y-1">
+          <p class="font-heading text-2xl font-bold gradient-text">4.9 / 5.0</p>
+          <p class="text-xs text-[var(--text-muted)] font-medium">Community Rating</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* AI Models Showcase Section */}
+  <section class="py-12 border-t border-[var(--border-main)]">
+    <div class="container space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-heading text-2xl font-bold text-[var(--text-main)]">Filter by <span class="gradient-text">AI Model</span></h2>
+          <p class="text-sm text-[var(--text-muted)]">Tailored prompts engineered for specific LLMs and text-to-image generators.</p>
+        </div>
+        <a href="/models" class="btn btn-secondary btn-sm text-xs">
+          <span>View All Models</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {AI_MODELS.slice(0, 4).map(model => (
+          <AIModelCard model={model} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Featured Prompts Section */}
+  <section class="py-12 border-t border-[var(--border-main)]">
+    <div class="container space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-heading text-2xl font-bold text-[var(--text-main)]">Featured <span class="gradient-text">Prompts</span></h2>
+          <p class="text-sm text-[var(--text-muted)]">Hand-picked high-performing prompts tested by staff engineers and prompt artists.</p>
+        </div>
+        <a href="/explore" class="btn btn-primary btn-sm text-xs">
+          <span>Explore All Prompts</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {featuredPrompts.map(prompt => (
+          <PromptCard prompt={prompt} client:load />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Categories Section */}
+  <section class="py-12 border-t border-[var(--border-main)]">
+    <div class="container space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-heading text-2xl font-bold text-[var(--text-main)]">Explore <span class="gradient-text">Categories</span></h2>
+          <p class="text-sm text-[var(--text-muted)]">Organized across viral photo edits, unique prompts, software engineering, and marketing.</p>
+        </div>
+        <a href="/categories" class="btn btn-secondary btn-sm text-xs">
+          <span>View All Categories</span>
+          <ArrowRight className="h-3.5 w-3.5" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {CATEGORIES.map(category => (
+          <CategoryCard category={category} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Community CTA Section */}
+  <section class="py-16 border-t border-[var(--border-main)]">
+    <div class="container">
+      <div class="glass-panel p-8 sm:p-12 text-center space-y-6 max-w-4xl mx-auto border-emerald-500/30">
+        <Sparkles className="h-10 w-10 text-emerald-400 mx-auto" />
+        <h2 class="font-heading text-3xl font-bold text-[var(--text-main)]">
+          Have an Effective Prompt to Share?
+        </h2>
+        <p class="text-sm text-[var(--text-muted)] max-w-xl mx-auto leading-relaxed">
+          Submit your engineered prompt to the PromptVault community directory. Get recognized by thousands of creators and developers.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="/submit" class="btn btn-primary">
+            <span>Submit Your Prompt</span>
+            <ArrowRight className="h-4 w-4" />
+          </a>
+          <a href="/about" class="btn btn-secondary">
+            <span>Learn More</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Cpu, Code2, Users } from 'lucide-react';
+---
+
+<Layout title="About Promptseen | AI Prompt Engineering Platform">
+  <div class="container py-12 max-w-4xl mx-auto space-y-12">
+    <div class="text-center space-y-4">
+      <h1 class="font-heading text-3xl sm:text-5xl font-extrabold text-[var(--text-main)]">
+        Empowering Teams to <br />
+        <span class="gradient-text">Master Prompt Engineering</span>
+      </h1>
+      <p class="text-base text-[var(--text-muted)] max-w-2xl mx-auto leading-relaxed">
+        Promptseen was built to solve the fragmentation of AI prompts across notes, chats, and code bases by providing a high-performance directory for ChatGPT, Claude, Midjourney, and Flux.
+      </p>
+    </div>
+
+    {/* Core Pillars */}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="glass-panel p-6 space-y-3">
+        <div class="h-10 w-10 flex items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/30">
+          <Code2 className="h-5 w-5" />
+        </div>
+        <h3 class="font-heading text-base font-bold text-[var(--text-main)]">Production Ready</h3>
+        <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+          Every prompt template includes dynamic variable placeholders, clear parameter bounds, and OWASP safety reviews.
+        </p>
+      </div>
+
+      <div class="glass-panel p-6 space-y-3">
+        <div class="h-10 w-10 flex items-center justify-center rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/30">
+          <Cpu className="h-5 w-5" />
+        </div>
+        <h3 class="font-heading text-base font-bold text-[var(--text-main)]">Island Architecture</h3>
+        <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+          Built on Astro 5 and React Islands for sub-10ms Time-To-Interactive and sub-100ms Page Loads.
+        </p>
+      </div>
+
+      <div class="glass-panel p-6 space-y-3">
+        <div class="h-10 w-10 flex items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+          <Users className="h-5 w-5" />
+        </div>
+        <h3 class="font-heading text-base font-bold text-[var(--text-main)]">Community Moderation</h3>
+        <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+          Community-submitted prompts undergo staff verification before entering the global public directory.
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,133 @@
+---
+const features = [
+  {
+    title: 'Island Architecture',
+    description: 'Load interactive UI components only when required. Keep static HTML static for blistering page speeds.',
+    icon: '⚡'
+  },
+  {
+    title: 'Zero JS by Default',
+    description: 'Renders component markup into pure HTML & CSS on the server, eliminating bloated client-side bundles.',
+    icon: '🚀'
+  },
+  {
+    title: 'TypeScript Native',
+    description: 'First-class type safety built straight into Astro components, frontmatter scripts, and content schemas.',
+    icon: '🛡️'
+  },
+  {
+    title: 'SEO & Performance First',
+    description: 'Automated canonical tags, Open Graph meta generation, structured data, and sub-100ms first contentful paint.',
+    icon: '🎯'
+  },
+  {
+    title: 'Component Agnostic',
+    description: 'Easily integrate React, Vue, Svelte, or Solid components into the same codebase seamlessly when needed.',
+    icon: '🎨'
+  },
+  {
+    title: 'Developer Experience',
+    description: 'Instant Hot Module Replacement (HMR), file-based routing, and straightforward project organization.',
+    icon: '🛠️'
+  }
+];
+---
+
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Built for <span class="gradient-text">Speed & Scalability</span></h2>
+      <p class="section-subtitle">Everything you need to construct high-performing, elegant frontend applications.</p>
+    </div>
+
+    <div class="features-grid">
+      {features.map((feature, idx) => (
+        <div class="feature-card glass-panel" id={`feature-card-${idx}`}>
+          <div class="feature-icon">{feature.icon}</div>
+          <h3 class="feature-title">{feature.title}</h3>
+          <p class="feature-description">{feature.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .features-section {
+    padding: 5rem 0;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 3.5rem;
+  }
+
+  .section-title {
+    font-size: 2.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.75rem;
+  }
+
+  .feature-card {
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-card);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-glow);
+    box-shadow: 0 12px 30px rgba(99, 102, 241, 0.15);
+  }
+
+  .feature-icon {
+    font-size: 2.2rem;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+  }
+
+  .feature-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  .feature-description {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+</style>

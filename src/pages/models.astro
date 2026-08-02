@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AIModelCard from '../components/models/AIModelCard.astro';
+import { AI_MODELS } from '../lib/data/promptsData';
+---
+
+<Layout title="AI Models | Promptseen Library">
+  <div class="container py-10 space-y-8">
+    <div class="space-y-2">
+      <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-[var(--text-main)]">
+        Supported <span class="gradient-text">AI Models</span>
+      </h1>
+      <p class="text-sm text-[var(--text-muted)] max-w-xl">
+        Filter prompts optimized for specific Large Language Models (LLMs) and diffusion art architectures.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {AI_MODELS.map(model => (
+        <AIModelCard model={model} />
+      ))}
+    </div>
+  </div>
+</Layout>

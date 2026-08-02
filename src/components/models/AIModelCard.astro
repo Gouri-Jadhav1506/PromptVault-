@@ -1,0 +1,48 @@
+---
+import type { AIModel } from '../../lib/types';
+import { Sparkles, ArrowUpRight } from 'lucide-react';
+
+interface Props {
+  model: AIModel;
+}
+
+const { model } = Astro.props;
+---
+
+<a 
+  href={`/explore?model=${model.id}`} 
+  class="glass-panel group relative flex flex-col justify-between p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--border-accent)] hover:shadow-2xl text-decoration-none"
+  id={`model-card-${model.id}`}
+>
+  <div class="space-y-4">
+    <div class="flex items-center justify-between">
+      <span 
+        class="badge" 
+        style={{
+          backgroundColor: model.badgeColor,
+          color: model.textColor,
+          borderColor: model.borderColor,
+          borderWidth: '1px'
+        }}
+      >
+        <Sparkles className="h-3 w-3" />
+        {model.provider}
+      </span>
+      <ArrowUpRight className="h-4 w-4 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-indigo-400" />
+    </div>
+
+    <div class="space-y-1.5">
+      <h3 class="font-heading text-lg font-bold text-[var(--text-main)] group-hover:text-indigo-400 transition-colors">
+        {model.name}
+      </h3>
+      <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+        {model.description}
+      </p>
+    </div>
+  </div>
+
+  <div class="pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs text-[var(--text-dim)] font-medium">
+    <span>Filter Prompts</span>
+    <span class="text-indigo-400 group-hover:underline">Explore &rarr;</span>
+  </div>
+</a>

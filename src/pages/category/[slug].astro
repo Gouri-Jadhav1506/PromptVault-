@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { db } from '../../lib/db.ts';
+import { ArrowLeft, Calendar, Clock, ArrowRight } from 'lucide-react';
+
+export function getStaticPaths() {
+  const categories = db.getAllCategories();
+  return categories.map(c => ({
+    params: { slug: c.slug || c.id }
+  }));
+}
+
+const { slug } = Astro.params;
+const categories = db.getAllCategories();
+const categoryMeta = categories.find(c => c.slug === slug || c.id === slug) || categories[0];
+const categoryArticles = db.getAllArticles().filter(a => (a.category as string) === slug || (a.category as string) === categoryMeta.id);
+---
+
+<Layout title={`${categoryMeta.name} Prompts & Guides | Promptseen`}>
+  <div class="container py-10 space-y-8">
+    <a href="/blog" class="inline-flex items-center gap-2 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors">
+      <ArrowLeft className="h-4 w-4" />
+      <span>Back to All Categories</span>
+    </a>
+
+    <div class="space-y-2">
+      <h1 class="font-heading text-3xl sm:text-4xl font-extrabold text-[var(--text-main)]">
+        Category: <span class="gradient-text">{categoryMeta.name}</span>
+      </h1>
+      <p class="text-sm text-[var(--text-muted)] max-w-xl">
+        {categoryMeta.description}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {categoryArticles.map(art => (
+        <article class="glass-panel group flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--border-accent)]">
+          <div class="space-y-4">
+            <div class="relative h-44 w-full overflow-hidden bg-[var(--bg-main)]">
+              <img src={art.coverImage} alt={art.title} class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="px-5 space-y-2">
+              <div class="flex items-center gap-3 text-[11px] text-[var(--text-muted)]">
+                <span>{art.date}</span>
+                <span>•</span>
+                <span>{art.readTime}</span>
+              </div>
+              <a href={`/blog/${art.slug}`} class="block text-decoration-none">
+                <h3 class="font-heading text-base font-bold text-[var(--text-main)] line-clamp-2 group-hover:text-indigo-400 transition-colors">
+                  {art.title}
+                </h3>
+              </a>
+              <p class="text-xs text-[var(--text-muted)] line-clamp-2 leading-relaxed">
+                {art.excerpt}
+              </p>
+            </div>
+          </div>
+          <div class="p-5 pt-3 border-t border-[var(--border-subtle)]">
+            <a href={`/blog/${art.slug}`} class="text-xs font-semibold text-indigo-400 flex items-center gap-1">
+              <span>Read Post</span>
+              <ArrowRight className="h-3 w-3" />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</Layout>
